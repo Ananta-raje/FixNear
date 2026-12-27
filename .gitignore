@@ -1,0 +1,30 @@
+# Maven build files
+target/
+
+# Eclipse files
+.classpath
+.project
+.settings/
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled Java files
+*.class
+
+# Packaged files
+*.war
+*.jar

@@ -1,0 +1,216 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	color: #222;
+}
+
+/* Navbar */
+.navbar-brand {
+	font-size: 28px;
+}
+
+.nav-link {
+	font-weight: 500;
+}
+
+/* Hero Section */
+.hero-section {
+	background: #f0f5ff;
+	padding: 100px 0;
+}
+
+.hero-section h1 {
+	font-size: 52px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.hero-section h1 span {
+	color: #0d6efd;
+}
+
+.hero-description {
+	font-size: 18px;
+	color: #666;
+	margin: 25px 0;
+}
+
+.search-box {
+	display: flex;
+	background: white;
+	padding: 8px;
+	border-radius: 10px;
+	max-width: 550px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.search-box input {
+	flex: 1;
+	border: none;
+	outline: none;
+	padding: 12px;
+	min-width: 0;
+}
+
+.search-box button {
+	background: #0d6efd;
+	color: white;
+	border: none;
+	padding: 12px 25px;
+	border-radius: 7px;
+}
+
+.popular-searches {
+	margin-top: 15px;
+	color: #777;
+}
+
+.hero-card {
+	background: white;
+	padding: 55px 25px;
+	border-radius: 20px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.hero-icon {
+	font-size: 100px;
+	color: #0d6efd;
+	margin-top: 20px;
+}
+
+/* Common Sections */
+.services-section, .how-section, .about-section {
+	padding: 80px 0;
+}
+
+.section-heading {
+	text-align: center;
+	margin-bottom: 45px;
+}
+
+.section-heading h2, .about-section h2 {
+	font-size: 34px;
+	font-weight: 700;
+}
+
+.section-heading p {
+	color: #777;
+	margin-top: 10px;
+}
+
+/* Services */
+.service-card {
+	background: white;
+	border: 1px solid #eee;
+	padding: 30px 20px;
+	text-align: center;
+	border-radius: 12px;
+	transition: 0.3s;
+	height: 100%;
+}
+
+.service-card:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.service-icon {
+	font-size: 45px;
+	color: #0d6efd;
+	margin-bottom: 15px;
+}
+
+.service-card p {
+	color: #777;
+}
+
+/* How It Works */
+.how-section {
+	background: #f8f9fa;
+}
+
+.work-card {
+	background: white;
+	padding: 35px 20px;
+	border-radius: 12px;
+	height: 100%;
+}
+
+.work-card h1 {
+	color: #0d6efd;
+	font-size: 45px;
+	font-weight: 700;
+	margin-bottom: 20px;
+}
+
+/* About */
+.about-section {
+	background: #fff;
+}
+
+.about-section p {
+	color: #777;
+	margin-top: 15px;
+}
+
+/* Footer */
+.footer {
+	background: #17243a;
+	color: white;
+	padding: 40px 0;
+}
+
+.footer p {
+	color: #ccc;
+	margin-top: 12px;
+}
+
+/* Responsive */
+@media ( max-width : 768px) {
+	.hero-section {
+		padding: 60px 0;
+	}
+	.hero-section h1 {
+		font-size: 36px;
+	}
+	.hero-card {
+		margin-top: 40px;
+	}
+	.section-heading h2 {
+		font-size: 27px;
+	}
+}
+
+.feature-card {
+	padding: 30px 20px;
+	border: 1px solid #eee;
+	border-radius: 12px;
+	height: 100%;
+	transition: 0.3s;
+}
+
+.feature-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card i {
+	font-size: 40px;
+	color: #0d6efd;
+	margin-bottom: 15px;
+	display: inline-block;
+}
+
+.feature-card h4 {
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.feature-card p {
+	color: #777;
+}

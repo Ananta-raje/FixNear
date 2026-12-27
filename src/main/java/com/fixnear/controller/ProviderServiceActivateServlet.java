@@ -1,0 +1,70 @@
+package com.fixnear.controller;
+
+import java.io.IOException;
+import java.sql.SQLException;
+
+import com.fixnear.service.ProviderServiceManagementService;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+@WebServlet("/provider/services/activate")
+public class ProviderServiceActivateServlet extends HttpServlet {
+
+	private final ProviderServiceManagementService service = new ProviderServiceManagementService();
+
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		HttpSession session = request.getSession(false);
+
+		if (session == null || session.getAttribute("userId") == null
+				|| !"PROVIDER".equals(session.getAttribute("role"))) {
+
+			response.sendRedirect(request.getContextPath() + "/login.jsp");
+			return;
+		}
+
+		try {
+
+			Long userId = (Long) session.getAttribute("userId");
+
+			Long providerId = service.getProviderIdByUserId(userId);
+
+			if (providerId == null) {
+				response.sendError(HttpServletResponse.SC_FORBIDDEN);
+				return;
+			}
+
+			Long serviceId = Long.parseLong(request.getParameter("serviceId"));
+
+			boolean activated = service.activateService(serviceId, providerId);
+
+			if (activated) {
+
+				response.sendRedirect(request.getContextPath() + "/provider/services?success=activated");
+
+			} else {
+
+				response.sendRedirect(request.getContextPath() + "/provider/services?error=notfound");
+			}
+
+		} catch (NumberFormatException e) {
+
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid service ID.");
+
+		} catch (IllegalArgumentException e) {
+
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, e.getMessage());
+
+		} catch (SQLException e) {
+
+			throw new ServletException("Unable to activate service.", e);
+		}
+	}
+}
