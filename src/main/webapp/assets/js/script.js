@@ -1,14 +1,16 @@
 function searchService() {
 
-    let service = document.getElementById("serviceSearch").value.trim();
+	let service = document.getElementById("serviceSearch").value.trim();
 
-    if (service === "") {
+	console.log("Search function called:", service);
 
-        alert("Please enter a service name.");
+	if (service === "") {
+		alert("Please enter a service name.");
+		return;
+	}
 
-        return;
-    }
-
-    alert("You searched for: " + service);
-
+	window.location.href =
+		window.location.origin +
+		window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/")) +
+		"/services?search=" + encodeURIComponent(service);
 }

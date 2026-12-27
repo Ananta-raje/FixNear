@@ -15,6 +15,7 @@
 
 <!-- Custom CSS -->
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modern.css">
 
 <!-- Bootstrap Icons -->
 <link rel="stylesheet"
